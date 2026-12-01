@@ -1,0 +1,63 @@
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  role: 'customer' | 'admin' | 'staff' | 'rider';
+  account_status?: 'active' | 'banned' | 'deactivated' | 'deleted';
+  availability?: number | string;
+};
+export type ManagedUser = User & {
+  created_at: string;
+  order_count?: number;
+  address_count?: number;
+  address_summary?: string;
+};
+export type Product = {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  category_id: number | null;
+  category_name?: string;
+  image_path?: string | null;
+  is_available: number;
+};
+export type Category = { id: number; name: string; description: string };
+export type Order = {
+  id: number;
+  order_number: string;
+  customer_name: string;
+  contact_number: string;
+  delivery_address: string;
+  subtotal: number;
+  delivery_fee: number;
+  total_amount: number;
+  status: string;
+  payment_method: string;
+  created_at: string;
+  rider_id?: number | null;
+  rider_name?: string;
+  rider_phone?: string;
+  rider_availability?: number | string;
+  assigned_at?: string | null;
+  delivered_by_name?: string | null;
+  delivered_at?: string | null;
+  items?: string;
+  rating_id?: number | null;
+  is_rated?: number | string;
+  rating?: number | null;
+  review?: string | null;
+  rating_created_at?: string | null;
+};
+export type Address = {
+  id: number;
+  user_id: number;
+  label: 'Home' | 'Work' | 'Other';
+  recipient_name: string;
+  contact_number: string;
+  delivery_address: string;
+  is_default: number | string;
+  created_at: string;
+  updated_at: string;
+};
